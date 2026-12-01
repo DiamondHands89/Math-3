@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Concept Vault · Diamond Hands Development</title>
+  <meta name="description" content="Concept Vault: review every math concept from Kindergarten to Calculus. Read a refresher, crack the vault, earn gems and Classroom Credits.">
+  <meta name="theme-color" content="#140b2e">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Home: grade + vault map -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div class="logo"><span class="logo__dial" aria-hidden="true"></span><h1>Concept <b>Vault</b></h1></div>
+      <button type="button" class="icon-btn" data-mute></button>
+    </header>
+    <div class="wrap">
+      <p class="lede">Every math concept for your grade sits behind a vault door. Read the refresher, then crack the lock with five questions. Three gems means mastered.</p>
+      <h2 class="h">Your grade</h2>
+      <div data-grades></div>
+
+      <div class="map" data-map hidden>
+        <div class="map__head">
+          <div><h2 data-map-title></h2><p class="muted" data-map-sub></p></div>
+          <div class="ring" data-ring><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="ring__bg"/><circle cx="18" cy="18" r="15.9" class="ring__fg" data-ring-fg/></svg><b data-ring-text>0%</b></div>
+        </div>
+        <div class="vaults" data-vaults></div>
+        <button type="button" class="mixed" data-mixed>
+          <span class="mixed__icon" aria-hidden="true">🌀</span>
+          <span><b>Mixed Review Vault</b><span>10 questions from every concept in this grade. Worth a full round of Classroom Credits.</span></span>
+        </button>
+      </div>
+
+      <div class="classroom" data-classroom></div>
+      <p class="foot">A <a href="https://diamondhands89.github.io/Diamond-Hub/" target="_blank" rel="noopener">Diamond Hands</a> learning game · Progress saves in this browser.</p>
+    </div>
+  </section>
+
+  <!-- Refresher -->
+  <section class="screen" data-screen="lesson" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back to the vaults">←</button><span class="crumb" data-lesson-crumb></span></div>
+      <article class="lesson">
+        <span class="lesson__kicker">Refresher</span>
+        <h2 data-lesson-title></h2>
+        <p class="lesson__summary" data-lesson-summary></p>
+        <div class="lesson__example"><span>Worked example</span><p data-lesson-example></p></div>
+        <div class="lesson__try" data-lesson-try></div>
+      </article>
+      <button type="button" class="btn btn--gold btn--block" data-crack>🔓 Crack the vault (5 questions)</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="screen" data-screen="quiz" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-quit aria-label="Leave this vault">✕</button><span class="crumb" data-quiz-crumb></span></div>
+      <div class="tumblers" data-tumblers></div>
+      <div class="card">
+        <p class="card__topic" data-q-topic></p>
+        <div class="card__q" data-q></div>
+        <form class="typed" data-typed>
+          <label class="sr-only" for="ans">Your answer</label>
+          <input id="ans" class="typed__in" name="ans" autocomplete="off" inputmode="text" enterkeyhint="go" placeholder="Your answer">
+          <button class="btn btn--gold">Check</button>
+          <p class="typed__hint">Whole numbers, decimals, fractions like 3/4, and negatives like -2 all work.</p>
+        </form>
+        <div class="choices" data-choices></div>
+        <div class="feedback" data-feedback aria-live="polite"></div>
+        <button type="button" class="btn btn--gold btn--block" data-next hidden>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" data-screen="result" hidden>
+    <div class="wrap center">
+      <div class="door" data-door><span class="door__dial"></span></div>
+      <h2 class="result__title" data-r-title></h2>
+      <p class="muted" data-r-sub></p>
+      <div class="gems" data-r-gems></div>
+      <div class="earn">
+        <div><b data-r-score></b><span>correct</span></div>
+        <div class="earn--cr"><b data-r-credits></b><span>Classroom Credits</span></div>
+      </div>
+      <p class="muted small" data-r-note></p>
+      <div class="actions">
+        <button type="button" class="btn btn--gold" data-retry>Try again</button>
+        <button type="button" class="btn" data-go="home">All vaults</button>
+      </div>
+      <button type="button" class="btn btn--block btn--ghost" data-review-lesson>Read the refresher again</button>
+    </div>
+  </section>
+</body>
+</html>
